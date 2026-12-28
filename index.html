@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Tinh chiet khau si theo so luong: nhap cac bac so luong - % giam, tool tu chon dung bac va tinh don gia" />
+    <title>Tinh Chiet Khau Bac Thang — Công cụ online miễn phí, riêng tư</title>
+  </head>
+  <body>
+    <div class="app">
+      <header class="hero">
+        <div class="hero-badge">📊</div>
+        <h1>Tính Chiết Khấu Bậc Thang</h1>
+        <p class="hero-sub">Mua càng nhiều giảm càng sâu — nhưng khách mua số lượng lẻ thì tính sao? Nhập bảng bậc, tool tự chọn.</p>
+        <span class="privacy">🔒 Chạy 100% trên trình duyệt — dữ liệu không rời máy bạn</span>
+      </header>
+      <main>
+      <section class="card">
+        <h2>Bảng chiết khấu</h2>
+        <div class="field"><label>Đơn giá lẻ (đ)</label><input type="number" id="price" value="120000" min="0" inputmode="numeric"></div>
+        <div class="grid grid-3" id="tiers"></div>
+        <p class="muted" style="margin:0">Cột 1: mua từ bao nhiêu cái. Cột 2: giảm bao nhiêu %.</p>
+      </section>
+      <section class="card">
+        <h2>Khách mua bao nhiêu?</h2>
+        <div class="field"><label>Số lượng (cái)</label><input type="number" id="qty" value="25" min="1"></div>
+        <div class="grid grid-3">
+          <div class="result"><div class="muted">Bậc áp dụng</div><div class="result-big" id="tier">—</div></div>
+          <div class="result"><div class="muted">Đơn giá sau giảm</div><div class="result-big" id="unit">—</div></div>
+          <div class="result"><div class="muted">Tổng tiền</div><div class="result-big" id="total">—</div></div>
+        </div>
+        <p class="muted" id="save" style="margin:14px 0 0"></p>
+        <button class="btn primary" id="btn-copy" style="margin-top:12px">📋 Copy báo giá</button>
+      </section>
+      </main>
+      <footer>
+        <p>Làm bằng ❤️ · Riêng tư 100% · Miễn phí mãi mãi</p>
+        <p>☕ Donate: MB Bank <b>0374756847</b></p>
+      </footer>
+    </div>
+    <div id="toast" class="toast" role="status"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
