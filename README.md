@@ -3,8 +3,7 @@
 
 _Tính chiết khấu bán sỉ theo bậc số lượng cho shop nhỏ._
 
-![Vite](https://img.shields.io/badge/Vite-6.x-646CFF?style=for-the-badge&logo=vite&logoColor=white)
-![Vanilla JS](https://img.shields.io/badge/Vanilla%20JS-ES2022-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![Rust](https://img.shields.io/badge/Rust-WebAssembly-1d4e3e?style=for-the-badge&logo=rust)
 ![Privacy](https://img.shields.io/badge/Privacy-100%25%20Client--Side-1d4e3e?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-MIT-22c55e?style=for-the-badge)
 
@@ -24,19 +23,29 @@ Nhập một lần bảng bậc, sau đó chỉ cần nhập số lượng là r
 
 ## 🚀 Chạy nhanh trên máy
 
+Cài Rust stable bằng rustup. Chạy hai lệnh sau một lần để cài đích WebAssembly và Trunk.
+
+```shell
+rustup target add wasm32-unknown-unknown
+cargo install trunk --locked
+```
+
 ```shell
 git clone https://github.com/shirmtry/tinh-chiet-khau-bac-thang.git
 cd tinh-chiet-khau-bac-thang
-npm install
-npm run dev
+cargo test --locked
+trunk serve
 ```
 
-Build bản production:
+Mở http://localhost:5173. Trunk biên dịch Rust thành WebAssembly và tạo mã nạp mô-đun cho trình duyệt.
 
 ```shell
-npm run build
-npm run preview
+trunk build --release
 ```
+
+Đưa nguyên thư mục `dist/` lên máy chủ tĩnh. Máy chủ cần trả về `application/wasm` cho tệp `.wasm`. Đường dẫn tài nguyên tương đối cho phép đặt ứng dụng trong thư mục con. Có thể dùng các lệnh npm cũ sau khi cài Trunk.
+
+Dữ liệu cũ trong localStorage được đọc lại khi bạn dùng cùng trình duyệt, giao thức, tên miền và cổng.
 
 ## 🎮 Cách dùng
 
@@ -53,4 +62,4 @@ Nếu thấy tool giúp bạn tiết kiệm thời gian, mời tác giả ly cà
 | --- | --- |
 | **MB Bank** | `0374756847` |
 
-Made with ❤️ & Vite · **Tính Chiết Khấu Bậc Thang**
+Made with ❤️ & Rust · **Tính Chiết Khấu Bậc Thang**

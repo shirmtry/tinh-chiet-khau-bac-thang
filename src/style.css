@@ -55,3 +55,10 @@ footer p{margin:4px 0}
 footer a{color:var(--accent)}
 @media(max-width:640px){.app{padding:14px 12px 36px}.hero{padding:22px 18px;border-radius:18px}.card{padding:16px}}
 @media print{body{background:#fff}.no-print{display:none!important}.app{padding:0;max-width:none}.hero{display:none}footer{display:none}}
+
+.toast.show{animation:toast-hide .25s 2.2s forwards}
+@keyframes toast-hide{to{opacity:0;transform:translate(-50%,20px)}}
+@media print{.toast{display:none}}
+
+.card, .field, .list-item > *{min-width:0}
+.card{overflow-wrap:anywhere}
